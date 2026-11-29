@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Beamworks — Physics Sandbox</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #10151c; font-family: system-ui, -apple-system, sans-serif; }
+  #app { display: flex; flex-direction: column; height: 100vh; }
+  header { display: flex; align-items: center; gap: 6px; padding: 6px 10px; background: #1b2430; color: #e8eef4; flex-wrap: wrap; }
+  header h1 { font-size: 17px; margin: 0 10px 0 0; white-space: nowrap; }
+  header h1 span { color: #ffd94d; }
+  #toolbar { display: flex; gap: 5px; flex-wrap: wrap; }
+  #toolbar button { display: flex; flex-direction: column; align-items: center; min-width: 56px; padding: 4px 6px; border: 1px solid #3a4a5c; border-radius: 7px; background: #26313f; color: #dfe8f0; cursor: pointer; font-size: 12px; }
+  #toolbar button b { font-size: 12px; }
+  #toolbar button span { font-size: 10px; color: #8fa3b5; }
+  #toolbar button:hover { background: #324152; }
+  #toolbar button.active { background: #1565c0; border-color: #64b5f6; color: #fff; }
+  #toolbar button.active span { color: #bbdefb; }
+  .actions { display: flex; gap: 5px; margin-left: auto; flex-wrap: wrap; }
+  .actions button { padding: 7px 10px; border: 1px solid #3a4a5c; border-radius: 7px; background: #2e3d4e; color: #e8eef4; cursor: pointer; font-size: 12px; }
+  .actions button:hover { background: #3a4d63; }
+  #btn-play { background: #2e7d32; border-color: #66bb6a; }
+  #btn-test { background: #6a1b9a; border-color: #ab47bc; }
+  #game-wrap { flex: 1; position: relative; min-height: 0; }
+  #game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+  footer { display: flex; gap: 18px; align-items: center; padding: 5px 12px; background: #1b2430; color: #b9c8d6; font-size: 12.5px; }
+  footer b { color: #ffd94d; }
+  #help { display: none; position: absolute; right: 12px; top: 12px; width: 300px; background: rgba(20, 30, 45, 0.94); color: #e8eef4; border: 1px solid #3a4a5c; border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.55; z-index: 5; }
+  #help.open { display: block; }
+  #help h2 { margin: 0 0 6px; font-size: 15px; color: #ffd94d; }
+  #help kbd { background: #26313f; border: 1px solid #4a5a6c; border-radius: 4px; padding: 0 5px; font-size: 12px; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>BEAMWORKS <span>· physics sandbox</span></h1>
+    <div id="toolbar" role="toolbar" aria-label="Build parts"></div>
+    <div class="actions">
+      <button id="btn-play" type="button">▶ Play (Space)</button>
+      <button id="btn-test" type="button">Load Test (L)</button>
+      <button id="btn-wind" type="button">Wind: off (W)</button>
+      <button id="btn-clear" type="button">Clear (C)</button>
+      <button id="btn-grid" type="button">Grid snap: on (G)</button>
+      <button id="btn-sound" type="button">Sound: on (M)</button>
+    </div>
+  </header>
+  <div id="game-wrap">
+    <canvas id="game" aria-label="Beamworks physics sandbox: build structures from beams, blocks, wheels and springs, then test them"></canvas>
+    <div id="help">
+      <h2>How to play</h2>
+      <p>Pick a part in the toolbar, then click or drag on the scene. Beams snap onto nearby joints. Press <kbd>Space</kbd> to run the simulation.</p>
+      <p><b>Goals:</b> bridge the gap and survive the load test <kbd>L</kbd> (+500), hold a tower above the red line for 5 s (+300), knock the star off its perch (+200).</p>
+      <p><b>Keys:</b> <kbd>1</kbd>–<kbd>0</kbd> parts · <kbd>B</kbd> bomb · <kbd>V</kbd> weight · <kbd>G</kbd> grid · <kbd>W</kbd> wind · <kbd>C</kbd> clear · <kbd>M</kbd> sound · <kbd>H</kbd> this help.</p>
+    </div>
+  </div>
+  <footer>
+    <span id="score"><b>Score 0</b></span>
+    <span id="mode">❚❚ Build</span>
+    <span id="tool-name"></span>
+    <span id="counts"></span>
+    <span style="margin-left:auto">Press H for help · Space to play / pause</span>
+  </footer>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
